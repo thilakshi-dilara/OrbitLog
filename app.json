@@ -5,7 +5,7 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": true
     },
@@ -22,7 +22,17 @@
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
-      "expo-secure-store"
-    ]
+      "expo-secure-store",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "OrbitLog uses your photos so you can attach a picture to a saved article in your personal journal.",
+          "cameraPermission": "OrbitLog uses your camera so you can take a photo for your personal journal.",
+          "microphonePermission": false
+        }
+      ],
+      "expo-font"
+    ],
+    "backgroundColor": "#080D1C"
   }
 }
