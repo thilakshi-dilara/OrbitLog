@@ -1,35 +1,17 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { Provider } from 'react-redux';
 
-/**
- * Temporary root component for the project foundation.
- * Replaced by the themed provider tree and RootNavigator in later phases.
- */
+import { RootNavigator } from '../navigation/RootNavigator';
+import { store } from '../store';
+
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>OrbitLog</Text>
-      <Text style={styles.tagline}>Discover Beyond Earth</Text>
-      <StatusBar style="light" />
-    </View>
+    <Provider store={store}>
+      <SafeAreaProvider>
+        <RootNavigator />
+        <StatusBar style="light" />
+      </SafeAreaProvider>
+    </Provider>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#080D1C',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  title: {
-    color: '#F1F5F9',
-    fontSize: 32,
-    fontWeight: '700',
-  },
-  tagline: {
-    color: '#67E8F9',
-    fontSize: 16,
-    marginTop: 8,
-  },
-});

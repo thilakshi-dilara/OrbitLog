@@ -31,7 +31,8 @@
           "microphonePermission": false
         }
       ],
-      "expo-font"
+      "expo-font",
+      "expo-asset"
     ],
     "backgroundColor": "#080D1C"
   }
