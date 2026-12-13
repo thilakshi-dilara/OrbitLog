@@ -13,7 +13,7 @@ import { ErrorState } from '../../../shared/components/StateViews';
 import { getApiErrorMessage } from '../../../shared/utils/apiError';
 import { formatPublishedDateTime, formatRelativeTime } from '../../../shared/utils/formatDate';
 import { useAppSelector } from '../../../store/hooks';
-import { colors, gradients, layout, radii, spacing, typography } from '../../../theme/tokens';
+import { colors, layout, radii, spacing, typography } from '../../../theme/tokens';
 import { useFavouriteToggle } from '../../favourites/hooks/useFavouriteToggle';
 import { selectFavourite } from '../../favourites/selectors';
 import { photoExists } from '../../favourites/storage/photoStorage';
@@ -46,7 +46,7 @@ export function ArticleDetailsScreen({ navigation, route }: AppScreenProps<'Arti
       {/* Scrim keeps scrolled text readable under the status bar and floating buttons. */}
       <LinearGradient
         pointerEvents="none"
-        colors={[colors.background, 'rgba(8,13,28,0.85)', 'rgba(8,13,28,0)']}
+        colors={[colors.background, 'rgba(11,13,20,0.85)', 'rgba(11,13,20,0)']}
         locations={[0, 0.6, 1]}
         style={[styles.scrim, { height: insets.top + 72 }]}
       />
@@ -104,7 +104,7 @@ export function ArticleDetailsScreen({ navigation, route }: AppScreenProps<'Arti
       <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + spacing.xxl }}>
         <View style={styles.hero}>
           <RemoteImage key={article.image_url ?? 'none'} uri={article.image_url} style={StyleSheet.absoluteFill} iconSize={48} />
-          <LinearGradient colors={['rgba(8,13,28,0.55)', 'rgba(8,13,28,0)', colors.background]} locations={[0, 0.4, 1]} style={StyleSheet.absoluteFill} />
+          <LinearGradient colors={['rgba(11,13,20,0.55)', 'rgba(11,13,20,0)', colors.background]} locations={[0, 0.4, 1]} style={StyleSheet.absoluteFill} />
         </View>
 
         <View style={styles.content}>
@@ -115,8 +115,8 @@ export function ArticleDetailsScreen({ navigation, route }: AppScreenProps<'Arti
           ) : null}
 
           <View style={styles.metaRow}>
-            <View style={styles.sourcePill}>
-              <Feather name="radio" size={12} color={colors.accent} />
+            <View style={styles.sourceRow}>
+              <Feather name="radio" size={14} color={colors.textFaint} />
               <Text style={styles.sourceText} numberOfLines={1}>
                 {article.news_site}
               </Text>
@@ -129,8 +129,8 @@ export function ArticleDetailsScreen({ navigation, route }: AppScreenProps<'Arti
           </Text>
 
           <View style={styles.infoList}>
-            <InfoRow icon="calendar" text={`${formatPublishedDateTime(article.published_at)} · ${formatRelativeTime(article.published_at)}`} />
-            {wasUpdated ? <InfoRow icon="refresh-cw" text={`Updated ${formatPublishedDateTime(article.updated_at)}`} /> : null}
+            <InfoRow mono icon="calendar" text={`${formatPublishedDateTime(article.published_at)} · ${formatRelativeTime(article.published_at)}`} />
+            {wasUpdated ? <InfoRow mono icon="refresh-cw" text={`Updated ${formatPublishedDateTime(article.updated_at)}`} /> : null}
             {authors ? <InfoRow icon="user" text={`By ${authors}`} /> : null}
           </View>
 
@@ -197,11 +197,18 @@ export function ArticleDetailsScreen({ navigation, route }: AppScreenProps<'Arti
   );
 }
 
-function InfoRow({ icon, text }: { icon: 'calendar' | 'refresh-cw' | 'user' | 'navigation' | 'star'; text: string }) {
+interface InfoRowProps {
+  icon: 'calendar' | 'refresh-cw' | 'user' | 'navigation' | 'star';
+  text: string;
+  /** Dates and times use the mono mission-clock style. */
+  mono?: boolean;
+}
+
+function InfoRow({ icon, text, mono = false }: InfoRowProps) {
   return (
     <View style={styles.infoRow}>
-      <Feather name={icon} size={14} color={colors.textMuted} style={styles.infoIcon} />
-      <Text style={styles.infoText}>{text}</Text>
+      <Feather name={icon} size={14} color={colors.textFaint} style={styles.infoIcon} />
+      <Text style={[styles.infoText, mono && styles.infoMono]}>{text}</Text>
     </View>
   );
 }
@@ -219,9 +226,9 @@ function JournalSection({ isSaved, note, photoUri, updatedAt, onEdit, onSave }: 
   const hasPhoto = !!photoUri && photoExists(photoUri);
   const hasEntry = !!note || hasPhoto;
   return (
-    <LinearGradient colors={gradients.surface} style={styles.journal}>
+    <View style={styles.journal}>
       <View style={styles.journalHeader}>
-        <Feather name="book-open" size={18} color={colors.purple} />
+        <Feather name="book-open" size={18} color={colors.textMuted} />
         <Text style={styles.journalTitle}>My mission journal</Text>
       </View>
       {!isSaved ? (
@@ -256,7 +263,7 @@ function JournalSection({ isSaved, note, photoUri, updatedAt, onEdit, onSave }: 
           </View>
         </>
       )}
-    </LinearGradient>
+    </View>
   );
 }
 
@@ -301,30 +308,19 @@ const styles = StyleSheet.create({
   skeletonGap: { marginTop: spacing.xl },
   skeletonGapSmall: { marginTop: spacing.sm },
   metaRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  sourcePill: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    alignSelf: 'flex-start',
-    gap: spacing.xs,
-    paddingHorizontal: spacing.md,
-    paddingVertical: 6,
-    borderRadius: radii.pill,
-    backgroundColor: colors.surfaceRaised,
-    borderWidth: 1,
-    borderColor: colors.border,
-    flexShrink: 1,
-  },
-  sourceText: { ...typography.overline, color: colors.accent, textTransform: 'uppercase', flexShrink: 1 },
-  updating: { ...typography.caption, color: colors.textMuted },
+  sourceRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, flexShrink: 1 },
+  sourceText: { ...typography.source, color: colors.textMuted, flexShrink: 1 },
+  updating: { ...typography.meta, color: colors.textFaint },
   title: { ...typography.title, fontSize: 24, lineHeight: 31, color: colors.text, marginTop: spacing.md },
   infoList: { marginTop: spacing.md, gap: spacing.xs },
   infoRow: { flexDirection: 'row', alignItems: 'flex-start' },
   infoIcon: { marginTop: 3, marginRight: spacing.sm },
   infoText: { ...typography.caption, color: colors.textMuted, flex: 1 },
+  infoMono: { ...typography.meta, lineHeight: 20 },
   divider: { height: 1, backgroundColor: colors.border, marginVertical: spacing.xl },
   sectionTitle: { ...typography.heading, color: colors.text, marginBottom: spacing.sm },
   summary: { ...typography.body, fontSize: 17, lineHeight: 27, color: colors.text },
-  sourceNote: { ...typography.caption, color: colors.textMuted, marginTop: spacing.md, fontStyle: 'italic' },
+  sourceNote: { ...typography.caption, color: colors.textFaint, marginTop: spacing.md },
   actions: { marginTop: spacing.xl, gap: spacing.md },
   actionRow: { flexDirection: 'row' },
   actionGap: { width: spacing.md },
@@ -342,13 +338,14 @@ const styles = StyleSheet.create({
     padding: spacing.lg,
     borderRadius: radii.lg,
     borderWidth: 1,
-    borderColor: 'rgba(167, 139, 250, 0.35)',
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
   },
   journalHeader: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, marginBottom: spacing.md },
   journalTitle: { ...typography.heading, color: colors.text },
   journalText: { ...typography.body, color: colors.textMuted },
-  journalPhoto: { width: '100%', aspectRatio: 4 / 3, borderRadius: radii.md, marginBottom: spacing.md },
+  journalPhoto: { width: '100%', aspectRatio: 4 / 3, borderRadius: radii.sm, marginBottom: spacing.md },
   journalNote: { ...typography.body, color: colors.text, lineHeight: 24 },
-  journalMuted: { ...typography.caption, color: colors.textMuted, marginTop: spacing.sm },
+  journalMuted: { ...typography.meta, color: colors.textFaint, marginTop: spacing.sm },
   journalAction: { marginTop: spacing.lg },
 });

@@ -96,9 +96,9 @@ export function HomeScreen({ navigation }: TabScreenProps<'Home'>) {
 
       <Text style={styles.greeting}>{greetingForHour(new Date().getHours())},</Text>
       <Text style={styles.name} accessibilityRole="header" numberOfLines={1}>
-        {firstName} 🚀
+        {firstName}
       </Text>
-      <Text style={styles.subtitle}>Here’s what’s happening beyond Earth today.</Text>
+      <Text style={styles.subtitle}>Latest from the Spaceflight News API</Text>
 
       <View style={styles.search}>
         <SearchBar value={search} onChangeText={setSearch} onSubmit={submitSearch} placeholder="Search space news" />
@@ -170,7 +170,7 @@ export function HomeScreen({ navigation }: TabScreenProps<'Home'>) {
           ) : feed.isLoadMoreError && feed.articles.length > 0 ? (
             <Banner tone="error">{`${feed.errorMessage} Pull down to retry.`}</Banner>
           ) : !feed.hasNextPage && feed.articles.length > 0 ? (
-            <Text style={styles.end}>You’ve reached the edge of the universe ✨</Text>
+            <Text style={styles.end}>You’ve reached the end of the feed</Text>
           ) : undefined
         }
         onEndReached={showingOffline ? undefined : feed.loadMore}
@@ -206,7 +206,7 @@ const styles = StyleSheet.create({
   brandAccent: { color: colors.accent },
   topActions: { flexDirection: 'row', alignItems: 'center' },
   avatarButton: { width: layout.minTouchTarget, height: layout.minTouchTarget, alignItems: 'center', justifyContent: 'center' },
-  greeting: { ...typography.body, color: colors.textMuted, marginTop: spacing.lg },
+  greeting: { ...typography.body, color: colors.textMuted, marginTop: spacing.xl },
   name: { ...typography.display, color: colors.text },
   subtitle: { ...typography.body, color: colors.textMuted, marginTop: spacing.xs },
   search: { marginTop: spacing.lg, marginBottom: spacing.xl },
@@ -214,5 +214,5 @@ const styles = StyleSheet.create({
   featuredList: { paddingHorizontal: layout.screenPadding },
   sectionGap: { marginTop: spacing.xl },
   footer: { marginVertical: spacing.xl },
-  end: { ...typography.caption, color: colors.textMuted, textAlign: 'center', marginVertical: spacing.xl },
+  end: { ...typography.meta, color: colors.textFaint, textAlign: 'center', marginVertical: spacing.xl },
 });

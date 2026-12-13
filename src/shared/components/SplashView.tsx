@@ -22,7 +22,7 @@ export function SplashView() {
 const styles = StyleSheet.create({
   container: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: spacing.xl },
   title: { ...typography.display, color: colors.text, marginTop: spacing.lg },
-  tagline: { ...typography.label, color: colors.accent, marginTop: spacing.xs, letterSpacing: 1 },
+  tagline: { ...typography.label, color: colors.textMuted, marginTop: spacing.xs },
   spinner: { marginTop: spacing.xxl },
   status: { ...typography.caption, color: colors.textMuted, marginTop: spacing.md },
 });

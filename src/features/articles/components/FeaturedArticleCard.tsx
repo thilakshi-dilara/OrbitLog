@@ -14,7 +14,7 @@ interface FeaturedArticleCardProps {
   onPress: (article: Article) => void;
 }
 
-/** Large hero card with the article image and a gradient caption. */
+/** Large hero card: the article photo carries the colour, with a neutral scrim under the caption. */
 export const FeaturedArticleCard = memo(function FeaturedArticleCard({ article, width, onPress }: FeaturedArticleCardProps) {
   return (
     <Pressable
@@ -26,16 +26,16 @@ export const FeaturedArticleCard = memo(function FeaturedArticleCard({ article, 
     >
       <RemoteImage key={article.image_url ?? 'none'} uri={article.image_url} style={StyleSheet.absoluteFill} iconSize={40} />
       <LinearGradient colors={gradients.card} locations={[0.25, 1]} style={StyleSheet.absoluteFill} />
-      <View style={styles.badge}>
-        <Text style={styles.badgeText}>FEATURED</Text>
-      </View>
       <View style={styles.bookmark}>
         <FavouriteButton article={article} filled />
       </View>
       <View style={styles.caption}>
-        <Text style={styles.source} numberOfLines={1}>
-          {article.news_site} · {formatPublishedDate(article.published_at)}
-        </Text>
+        <View style={styles.metaRow}>
+          <Text style={styles.source} numberOfLines={1}>
+            {article.news_site}
+          </Text>
+          <Text style={styles.date}> · {formatPublishedDate(article.published_at)}</Text>
+        </View>
         <Text style={styles.title} numberOfLines={3}>
           {article.title}
         </Text>
@@ -55,18 +55,10 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   pressed: { opacity: 0.9 },
-  badge: {
-    position: 'absolute',
-    top: spacing.md,
-    left: spacing.md,
-    paddingHorizontal: spacing.sm,
-    paddingVertical: 4,
-    borderRadius: radii.pill,
-    backgroundColor: colors.purpleDeep,
-  },
-  badgeText: { ...typography.overline, color: colors.text },
   bookmark: { position: 'absolute', top: spacing.xs, right: spacing.xs },
   caption: { padding: spacing.lg },
-  source: { ...typography.overline, color: colors.accent, textTransform: 'uppercase' },
+  metaRow: { flexDirection: 'row', alignItems: 'center' },
+  source: { ...typography.source, color: colors.text, flexShrink: 1 },
+  date: { ...typography.meta, color: colors.text },
   title: { ...typography.heading, color: colors.text, marginTop: spacing.xs },
 });

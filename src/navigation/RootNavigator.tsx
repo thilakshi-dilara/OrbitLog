@@ -21,7 +21,7 @@ const navigationTheme: Theme = {
     card: colors.backgroundDeep,
     text: colors.text,
     border: colors.border,
-    notification: colors.purpleDeep,
+    notification: colors.primary,
   },
 };
 

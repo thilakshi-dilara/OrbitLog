@@ -36,8 +36,8 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
     marginRight: spacing.sm,
   },
-  selected: { backgroundColor: colors.purpleDeep, borderColor: colors.purple },
+  selected: { backgroundColor: colors.text, borderColor: colors.text },
   pressed: { opacity: 0.8 },
   label: { ...typography.label, color: colors.textMuted },
-  selectedLabel: { color: colors.text },
+  selectedLabel: { color: colors.background },
 });

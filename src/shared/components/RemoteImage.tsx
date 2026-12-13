@@ -1,5 +1,4 @@
 import { Feather } from '@expo/vector-icons';
-import { LinearGradient } from 'expo-linear-gradient';
 import { useState } from 'react';
 import { Image, StyleSheet, View, type ImageStyle, type StyleProp } from 'react-native';
 
@@ -21,9 +20,8 @@ export function RemoteImage({ uri, style, iconSize = 28 }: RemoteImageProps) {
 
   return (
     <View style={[styles.frame, style]} accessible={false} importantForAccessibility="no-hide-descendants">
-      <LinearGradient colors={['#1E1B4B', '#0F172A']} style={StyleSheet.absoluteFill} />
       <View style={styles.placeholder}>
-        <Feather name="image" size={iconSize} color={colors.textMuted} />
+        <Feather name="image" size={iconSize} color={colors.textFaint} />
       </View>
       {showImage ? (
         <Image

@@ -1,25 +1,17 @@
 import { Feather } from '@expo/vector-icons';
-import { LinearGradient } from 'expo-linear-gradient';
 import { StyleSheet, View } from 'react-native';
 
-import { colors, gradients } from '../../theme/tokens';
+import { colors } from '../../theme/tokens';
 
-/** OrbitLog mark: a planet inside a gradient orbit ring with a small satellite. */
+/** OrbitLog mark: a planet inside a flat cyan orbit ring with a small satellite. */
 export function OrbitLogo({ size = 64 }: { size?: number }) {
-  const inner = size - 6;
+  const ring = Math.max(2, Math.round(size / 32));
   const satellite = Math.max(8, Math.round(size * 0.16));
   return (
     <View style={{ width: size, height: size }} accessible accessibilityRole="image" accessibilityLabel="OrbitLog logo">
-      <LinearGradient
-        colors={gradients.brand}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
-        style={[styles.ring, { width: size, height: size, borderRadius: size / 2 }]}
-      >
-        <View style={[styles.inner, { width: inner, height: inner, borderRadius: inner / 2 }]}>
-          <Feather name="globe" size={Math.round(size * 0.44)} color={colors.accent} />
-        </View>
-      </LinearGradient>
+      <View style={[styles.ring, { width: size, height: size, borderRadius: size / 2, borderWidth: ring }]}>
+        <Feather name="globe" size={Math.round(size * 0.44)} color={colors.accent} />
+      </View>
       <View
         style={[
           styles.satellite,
@@ -31,11 +23,10 @@ export function OrbitLogo({ size = 64 }: { size?: number }) {
 }
 
 const styles = StyleSheet.create({
-  ring: { alignItems: 'center', justifyContent: 'center' },
-  inner: { backgroundColor: colors.background, alignItems: 'center', justifyContent: 'center' },
+  ring: { alignItems: 'center', justifyContent: 'center', borderColor: colors.accent },
   satellite: {
     position: 'absolute',
-    backgroundColor: colors.purple,
+    backgroundColor: colors.text,
     borderWidth: 2,
     borderColor: colors.background,
   },

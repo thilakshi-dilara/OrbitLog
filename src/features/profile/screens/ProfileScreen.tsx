@@ -1,5 +1,4 @@
 import { Feather } from '@expo/vector-icons';
-import { LinearGradient } from 'expo-linear-gradient';
 import type { ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
@@ -10,7 +9,7 @@ import type { FeatherName } from '../../../shared/components/IconButton';
 import { PrimaryButton } from '../../../shared/components/PrimaryButton';
 import { ScreenBackground } from '../../../shared/components/ScreenBackground';
 import { useAppSelector } from '../../../store/hooks';
-import { colors, gradients, layout, radii, spacing, typography } from '../../../theme/tokens';
+import { colors, layout, radii, spacing, typography } from '../../../theme/tokens';
 import { SignOutButton } from '../../auth/components/SignOutButton';
 import { useSignOutConfirmation } from '../../auth/hooks/useSignOutConfirmation';
 import { fullName, initials } from '../../auth/types';
@@ -38,20 +37,20 @@ export function ProfileScreen({ navigation }: TabScreenProps<'Profile'>) {
           <SignOutButton />
         </View>
 
-        <LinearGradient colors={gradients.surface} style={styles.profileCard}>
+        <View style={styles.profileCard}>
           <Avatar initials={initials(user)} imageUri={user.image} size={88} label={`Profile picture of ${fullName(user)}`} />
           <Text style={styles.name}>{fullName(user) || user.username}</Text>
           <Text style={styles.username}>@{user.username}</Text>
           <View style={styles.badge}>
-            <Feather name={user.provider === 'local' ? 'smartphone' : 'cloud'} size={12} color={colors.purple} />
+            <Feather name={user.provider === 'local' ? 'smartphone' : 'cloud'} size={14} color={colors.textFaint} />
             <Text style={styles.badgeText}>{accountType}</Text>
           </View>
-        </LinearGradient>
+        </View>
 
         <View style={styles.stats}>
-          <StatTile icon="bookmark" value={favouriteCount} label="Saved articles" />
+          <StatTile value={favouriteCount} label="Saved articles" />
           <View style={styles.statGap} />
-          <StatTile icon="edit-3" value={journalCount} label="Journal entries" />
+          <StatTile value={journalCount} label="Journal entries" />
         </View>
 
         <Section title="Account">
@@ -89,12 +88,11 @@ export function ProfileScreen({ navigation }: TabScreenProps<'Profile'>) {
   );
 }
 
-function StatTile({ icon, value, label }: { icon: FeatherName; value: number; label: string }) {
+function StatTile({ value, label }: { value: number; label: string }) {
   return (
     <View style={styles.statTile} accessible accessibilityLabel={`${value} ${label}`}>
-      <Feather name={icon} size={18} color={colors.accent} />
-      <Text style={styles.statValue}>{value}</Text>
       <Text style={styles.statLabel}>{label}</Text>
+      <Text style={styles.statValue}>{value}</Text>
     </View>
   );
 }
@@ -130,7 +128,7 @@ function LinkRow({ icon, label, onPress }: { icon: FeatherName; label: string; o
       accessibilityLabel={label}
       style={({ pressed }) => [styles.row, pressed && styles.pressed]}
     >
-      <Feather name={icon} size={18} color={colors.accent} />
+      <Feather name={icon} size={18} color={colors.textMuted} />
       <Text style={[styles.rowLabel, styles.linkLabel]}>{label}</Text>
       <Feather name="chevron-right" size={18} color={colors.textMuted} />
     </Pressable>
@@ -148,20 +146,17 @@ const styles = StyleSheet.create({
     borderRadius: radii.xl,
     borderWidth: 1,
     borderColor: colors.border,
+    backgroundColor: colors.surface,
   },
   name: { ...typography.title, color: colors.text, marginTop: spacing.md, textAlign: 'center' },
-  username: { ...typography.body, color: colors.accent, marginTop: 2 },
+  username: { ...typography.meta, fontSize: 13, color: colors.textMuted, marginTop: spacing.xs },
   badge: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.xs,
     marginTop: spacing.md,
-    paddingHorizontal: spacing.md,
-    paddingVertical: 4,
-    borderRadius: radii.pill,
-    backgroundColor: 'rgba(167, 139, 250, 0.15)',
   },
-  badgeText: { ...typography.caption, color: colors.purple },
+  badgeText: { ...typography.caption, color: colors.textFaint },
   stats: { flexDirection: 'row', marginTop: spacing.lg },
   statGap: { width: spacing.md },
   statTile: {
@@ -172,10 +167,10 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     backgroundColor: colors.surface,
   },
-  statValue: { ...typography.title, color: colors.text, marginTop: spacing.sm },
+  statValue: { ...typography.display, fontWeight: '500', fontVariant: ['tabular-nums'], color: colors.text, marginTop: spacing.sm },
   statLabel: { ...typography.caption, color: colors.textMuted },
   section: { marginTop: spacing.xl },
-  sectionTitle: { ...typography.overline, color: colors.textMuted, textTransform: 'uppercase', marginBottom: spacing.sm },
+  sectionTitle: { ...typography.label, color: colors.textMuted, marginBottom: spacing.sm },
   sectionCard: {
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.xs,

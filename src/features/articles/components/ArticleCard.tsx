@@ -31,7 +31,7 @@ export const ArticleCard = memo(function ArticleCard({ article, onPress, hasJour
           <Text style={styles.source} numberOfLines={1}>
             {article.news_site}
           </Text>
-          <Text style={styles.dot}>•</Text>
+          <Text style={styles.dot}>·</Text>
           <Text style={styles.time}>{formatRelativeTime(article.published_at)}</Text>
         </View>
         <Text style={styles.title} numberOfLines={2}>
@@ -45,11 +45,11 @@ export const ArticleCard = memo(function ArticleCard({ article, onPress, hasJour
         <View style={styles.footer}>
           <View style={styles.readMore}>
             <Text style={styles.readMoreText}>View details</Text>
-            <Feather name="arrow-right" size={14} color={colors.accent} />
+            <Feather name="arrow-right" size={14} color={colors.textMuted} />
           </View>
           {hasJournal ? (
             <View style={styles.journalBadge} accessibilityLabel="Has a personal note or photo">
-              <Feather name="edit-3" size={12} color={colors.purple} />
+              <Feather name="edit-3" size={12} color={colors.textFaint} />
               <Text style={styles.journalText}>Journal</Text>
             </View>
           ) : null}
@@ -76,23 +76,19 @@ const styles = StyleSheet.create({
   thumb: { width: 96, height: 112, borderRadius: radii.md },
   body: { flex: 1, marginLeft: spacing.md, paddingRight: spacing.xl },
   metaRow: { flexDirection: 'row', alignItems: 'center' },
-  source: { ...typography.overline, color: colors.accent, flexShrink: 1, textTransform: 'uppercase' },
-  dot: { ...typography.caption, color: colors.textMuted, marginHorizontal: spacing.xs },
-  time: { ...typography.caption, color: colors.textMuted },
+  source: { ...typography.source, color: colors.textMuted, flexShrink: 1 },
+  dot: { ...typography.meta, color: colors.textFaint, marginHorizontal: spacing.xs },
+  time: { ...typography.meta, color: colors.textFaint },
   title: { ...typography.label, fontSize: 15, lineHeight: 20, color: colors.text, marginTop: spacing.xs },
   summary: { ...typography.caption, color: colors.textMuted, marginTop: spacing.xs },
   footer: { flexDirection: 'row', alignItems: 'center', marginTop: spacing.sm },
   readMore: { flexDirection: 'row', alignItems: 'center' },
-  readMoreText: { ...typography.caption, color: colors.accent, fontWeight: '600', marginRight: spacing.xs },
+  readMoreText: { ...typography.caption, color: colors.textMuted, fontWeight: '500', marginRight: spacing.xs },
   journalBadge: {
     flexDirection: 'row',
     alignItems: 'center',
     marginLeft: spacing.md,
-    paddingHorizontal: spacing.sm,
-    paddingVertical: 2,
-    borderRadius: radii.pill,
-    backgroundColor: 'rgba(167, 139, 250, 0.15)',
   },
-  journalText: { ...typography.caption, fontSize: 11, color: colors.purple, marginLeft: 4 },
+  journalText: { ...typography.caption, color: colors.textFaint, marginLeft: spacing.xs },
   bookmark: { position: 'absolute', top: spacing.xs, right: spacing.xs },
 });

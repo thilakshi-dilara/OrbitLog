@@ -183,7 +183,7 @@ const styles = StyleSheet.create({
     marginTop: spacing.md,
     marginBottom: spacing.sm,
   },
-  count: { ...typography.caption, color: colors.textMuted, flexShrink: 1 },
+  count: { ...typography.meta, color: colors.textMuted, flexShrink: 1 },
   segment: {
     flexDirection: 'row',
     borderRadius: radii.pill,
@@ -193,9 +193,9 @@ const styles = StyleSheet.create({
     padding: 3,
   },
   segmentItem: { minHeight: 36, paddingHorizontal: spacing.md, justifyContent: 'center', borderRadius: radii.pill },
-  segmentSelected: { backgroundColor: colors.primary },
+  segmentSelected: { backgroundColor: colors.surfaceRaised, borderWidth: 1, borderColor: colors.borderStrong },
   segmentLabel: { ...typography.label, color: colors.textMuted },
-  segmentLabelSelected: { color: colors.onPrimary },
+  segmentLabelSelected: { color: colors.text },
   list: { paddingHorizontal: layout.screenPadding, paddingTop: spacing.sm, paddingBottom: spacing.xxl },
   footer: { marginVertical: spacing.xl },
 });

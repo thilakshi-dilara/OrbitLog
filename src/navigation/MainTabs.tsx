@@ -69,8 +69,8 @@ const styles = StyleSheet.create({
     borderTopWidth: StyleSheet.hairlineWidth,
     paddingTop: 6,
   },
-  label: { fontSize: 11, fontWeight: '600' },
+  label: { fontSize: 12, fontWeight: '500' },
   iconPill: { width: 52, height: 30, borderRadius: radii.pill, alignItems: 'center', justifyContent: 'center' },
-  iconPillActive: { backgroundColor: 'rgba(103, 232, 249, 0.14)' },
-  badge: { backgroundColor: colors.purpleDeep, color: colors.text, fontSize: 10 },
+  iconPillActive: { backgroundColor: colors.surfaceRaised },
+  badge: { backgroundColor: colors.primary, color: colors.onPrimary, fontSize: 10, fontWeight: '600' },
 });

@@ -18,6 +18,6 @@ export function BrandHeader({ subtitle }: { subtitle: string }) {
 const styles = StyleSheet.create({
   container: { alignItems: 'center', marginBottom: spacing.xl },
   title: { ...typography.display, color: colors.text, marginTop: spacing.md },
-  tagline: { ...typography.label, color: colors.accent, marginTop: spacing.xs, letterSpacing: 1 },
+  tagline: { ...typography.label, color: colors.textMuted, marginTop: spacing.xs },
   subtitle: { ...typography.body, color: colors.textMuted, marginTop: spacing.lg, textAlign: 'center' },
 });

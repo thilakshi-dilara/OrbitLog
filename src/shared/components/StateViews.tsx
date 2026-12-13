@@ -16,10 +16,10 @@ interface StateViewProps {
 
 /** Centered illustration + message + optional action, used for empty, error and offline states. */
 export function StateView({ icon, title, message, actionLabel, onAction, tone = 'neutral' }: StateViewProps) {
-  const color = tone === 'error' ? colors.danger : colors.purple;
+  const color = tone === 'error' ? colors.danger : colors.textFaint;
   return (
     <View style={styles.container} accessibilityLiveRegion={tone === 'error' ? 'polite' : 'none'}>
-      <View style={[styles.iconCircle, { borderColor: color }]}>
+      <View style={styles.iconCircle}>
         <Feather name={icon} size={30} color={color} />
       </View>
       <Text style={styles.title} accessibilityRole="header">
@@ -55,6 +55,7 @@ const styles = StyleSheet.create({
     height: 72,
     borderRadius: radii.pill,
     borderWidth: 1,
+    borderColor: colors.border,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: colors.surface,

@@ -203,7 +203,7 @@ export function EditJournalScreen({ navigation, route }: AppScreenProps<'EditJou
             </View>
           ) : (
             <View style={styles.photoPlaceholder}>
-              <Feather name="camera" size={28} color={colors.purple} />
+              <Feather name="camera" size={28} color={colors.textFaint} />
               <Text style={styles.placeholderText}>Capture a moment or choose a photo from your gallery.</Text>
               <View style={styles.photoActions}>
                 <View style={styles.flex}>
@@ -266,7 +266,7 @@ const styles = StyleSheet.create({
   headerSpacer: { width: layout.minTouchTarget },
   content: { padding: layout.screenPadding, paddingBottom: spacing.xxl },
   articleTitle: { ...typography.heading, color: colors.text },
-  articleSource: { ...typography.overline, color: colors.accent, textTransform: 'uppercase', marginTop: spacing.xs, marginBottom: spacing.xl },
+  articleSource: { ...typography.source, color: colors.textMuted, marginTop: spacing.xs, marginBottom: spacing.xl },
   label: { ...typography.label, color: colors.text, marginBottom: spacing.sm },
   noteLabel: { marginTop: spacing.xl },
   photo: { width: '100%', aspectRatio: 4 / 3, borderRadius: radii.lg, backgroundColor: colors.surface },
@@ -279,7 +279,7 @@ const styles = StyleSheet.create({
     borderRadius: radii.lg,
     borderWidth: 1,
     borderStyle: 'dashed',
-    borderColor: colors.purple,
+    borderColor: colors.borderStrong,
     backgroundColor: colors.surface,
   },
   placeholderText: { ...typography.body, color: colors.textMuted, textAlign: 'center', marginTop: spacing.sm },
