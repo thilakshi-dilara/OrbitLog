@@ -14,7 +14,9 @@ export interface RecordedRequest {
   body: unknown;
 }
 
-type Handler = (request: RecordedRequest) => { status: number; body: unknown } | 'network-error';
+type Handler = (
+  request: RecordedRequest,
+) => { status: number; body: unknown } | { status: number; html: string } | 'network-error';
 
 /**
  * Mocks `fetch` with a router: the first handler whose key is contained in
@@ -37,6 +39,9 @@ export function routeFetch(routes: Record<string, Handler>) {
     if (!match) throw new Error(`Unexpected request: ${key}`);
     const reply = routes[match](recorded);
     if (reply === 'network-error') throw new TypeError('Network request failed');
+    if ('html' in reply) {
+      return new Response(reply.html, { status: reply.status, headers: { 'Content-Type': 'text/html' } });
+    }
     return new Response(JSON.stringify(reply.body), {
       status: reply.status,
       headers: { 'Content-Type': 'application/json' },

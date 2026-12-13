@@ -1,5 +1,7 @@
 import {
   flattenPages,
+  isTransientServerError,
+  NEWS_MAX_RETRIES,
   normalizeArticle,
   PAGE_SIZE,
   spaceflightApi,
@@ -8,7 +10,12 @@ import {
 import { loadLatestArticles, saveLatestArticles } from '../features/articles/storage/articleCache';
 import type { ArticleListResponse } from '../features/articles/types';
 import { signIn } from '../features/auth/authThunks';
-import { getApiErrorMessage, NETWORK_ERROR_MESSAGE } from '../shared/utils/apiError';
+import {
+  getApiErrorMessage,
+  NETWORK_ERROR_MESSAGE,
+  SERVER_ERROR_MESSAGE,
+  TOO_MANY_REQUESTS_MESSAGE,
+} from '../shared/utils/apiError';
 import { decodeHtmlEntities } from '../shared/utils/text';
 import { createAppStore } from '../store';
 import { flushTimers, makeArticle, resetDeviceStorage, routeFetch } from './testUtils';
@@ -89,6 +96,17 @@ describe('response handling', () => {
       /could not be found/,
     );
   });
+
+  it('explains HTML error pages by their HTTP status', () => {
+    const htmlError = (originalStatus: number) =>
+      ({ status: 'PARSING_ERROR', originalStatus, data: '<html></html>', error: 'SyntaxError' }) as const;
+    expect(getApiErrorMessage(htmlError(502))).toBe(SERVER_ERROR_MESSAGE);
+    expect(getApiErrorMessage(htmlError(429))).toBe(TOO_MANY_REQUESTS_MESSAGE);
+    expect(getApiErrorMessage(htmlError(200))).toMatch(/unexpected response/);
+    expect(isTransientServerError(htmlError(502))).toBe(true);
+    expect(isTransientServerError({ status: 404, data: {} })).toBe(false);
+    expect(isTransientServerError({ status: 'FETCH_ERROR', error: 'offline' })).toBe(false);
+  });
 });
 
 describe('RTK Query endpoints', () => {
@@ -143,12 +161,38 @@ describe('RTK Query endpoints', () => {
   });
 
   it('reports a network failure as an error, not as empty data', async () => {
-    routeFetch({ 'spaceflightnewsapi.net': () => 'network-error' });
+    const requests = routeFetch({ 'spaceflightnewsapi.net': () => 'network-error' });
     const store = newStore();
 
     const result = await store.dispatch(spaceflightApi.endpoints.getArticle.initiate(1));
 
     expect(result.error).toMatchObject({ status: 'FETCH_ERROR' });
+    expect(requests).toHaveLength(1); // offline is not retried, so the offline state shows at once
+  });
+
+  it('retries a temporary server error page and then loads the articles', async () => {
+    let calls = 0;
+    const requests = routeFetch({
+      'spaceflightnewsapi.net': () =>
+        ++calls === 1 ? { status: 502, html: '<html><body>Bad Gateway</body></html>' } : { status: 200, body: page([7], null) },
+    });
+    const store = newStore();
+
+    const result = await store.dispatch(spaceflightApi.endpoints.getArticles.initiate({ ordering: '-published_at' }));
+
+    expect(result.error).toBeUndefined();
+    expect(flattenPages(result.data?.pages).map((a) => a.id)).toEqual([7]);
+    expect(requests).toHaveLength(2);
+  });
+
+  it('gives up after a few attempts and reports a server problem', async () => {
+    const requests = routeFetch({ 'spaceflightnewsapi.net': () => ({ status: 503, html: '<h1>Service Unavailable</h1>' }) });
+    const store = newStore();
+
+    const result = await store.dispatch(spaceflightApi.endpoints.getArticle.initiate(1));
+
+    expect(requests).toHaveLength(1 + NEWS_MAX_RETRIES);
+    expect(getApiErrorMessage(result.error)).toBe(SERVER_ERROR_MESSAGE);
   });
 });
 

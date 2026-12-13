@@ -1,4 +1,4 @@
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { createApi, fetchBaseQuery, retry, type FetchBaseQueryError } from '@reduxjs/toolkit/query/react';
 
 import { decodeHtmlEntities } from '../../../shared/utils/text';
 import type { ApiInfo, Article, ArticleListResponse, ArticleQuery } from '../types';
@@ -6,6 +6,28 @@ import type { ApiInfo, Article, ArticleListResponse, ArticleQuery } from '../typ
 export const SPACEFLIGHT_BASE_URL = 'https://api.spaceflightnewsapi.net/v4/';
 export const PAGE_SIZE = 15;
 export const NEWS_TIMEOUT_MS = 15_000;
+/** Extra attempts after a temporary server failure. */
+export const NEWS_MAX_RETRIES = 2;
+const RETRY_DELAY_MS = 600;
+
+/**
+ * True for failures that usually pass on their own: 5xx, 429, or a non-JSON error
+ * page from a busy server or proxy (RTK reports that as PARSING_ERROR). Offline and
+ * timeout errors are not retried, so the offline state appears without delay.
+ */
+export function isTransientServerError(error: FetchBaseQueryError): boolean {
+  if (error.status === 'PARSING_ERROR') {
+    const status = error.originalStatus;
+    return status < 400 || status === 429 || status >= 500;
+  }
+  return typeof error.status === 'number' && (error.status === 429 || error.status >= 500);
+}
+
+const newsBaseQuery = retry(fetchBaseQuery({ baseUrl: SPACEFLIGHT_BASE_URL, timeout: NEWS_TIMEOUT_MS }), {
+  retryCondition: (error, _args, { attempt }) =>
+    attempt <= NEWS_MAX_RETRIES && isTransientServerError(error as FetchBaseQueryError),
+  backoff: (attempt) => new Promise((resolve) => setTimeout(resolve, RETRY_DELAY_MS * attempt)),
+});
 
 /**
  * Normalises one API article: tolerates missing/null fields and decodes the HTML
@@ -55,7 +77,7 @@ export function toArticleParams(query: ArticleQuery, offset: number): Record<str
  */
 export const spaceflightApi = createApi({
   reducerPath: 'spaceflightApi',
-  baseQuery: fetchBaseQuery({ baseUrl: SPACEFLIGHT_BASE_URL, timeout: NEWS_TIMEOUT_MS }),
+  baseQuery: newsBaseQuery,
   keepUnusedDataFor: 300,
   endpoints: (build) => ({
     getArticles: build.infiniteQuery<ArticleListResponse, ArticleQuery, number>({
