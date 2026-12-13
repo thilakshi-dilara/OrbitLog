@@ -7,9 +7,18 @@ photo to each saved article.
 
 ## Screenshots
 
-| Login | Home | Details | Favourites | Twist: Mission journal |
-| --- | --- | --- | --- | --- |
-| ![Login](docs/screenshots/login.png) | ![Home](docs/screenshots/home.png) | ![Details](docs/screenshots/details.png) | ![Favourites](docs/screenshots/favourites.png) | ![Mission journal](docs/screenshots/journal.png) |
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/login.png" width="230" alt="Login"><br><sub>Login</sub></td>
+    <td align="center"><img src="docs/screenshots/home.png" width="230" alt="Home"><br><sub>Home</sub></td>
+    <td align="center"><img src="docs/screenshots/details.png" width="230" alt="Details"><br><sub>Details</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/favourites.png" width="230" alt="Favourites"><br><sub>Favourites</sub></td>
+    <td align="center"><img src="docs/screenshots/journal.png" width="230" alt="Twist: writing a journal entry"><br><sub>Twist: writing a journal entry</sub></td>
+    <td align="center"><img src="docs/screenshots/journal-details.png" width="230" alt="Twist: the entry on the details screen"><br><sub>Twist: the entry on the details screen</sub></td>
+  </tr>
+</table>
 
 ## My twist: the Mission journal
 
@@ -105,7 +114,7 @@ I chose **Redux Toolkit with RTK Query**.
 
 - **Authentication**
   - Sign in with a username or an email address.
-  - Show/hide password, a one-tap demo account card, validation messages, a loading state and duplicate-submit protection.
+  - Show/hide password, validation messages, a loading state and duplicate-submit protection.
   - **Register** creates a real account stored on the device:
     - The username and email must be unique, both on this device and among the DummyJSON demo users.
     - The form checks password strength and that both passwords match.
@@ -155,9 +164,9 @@ The phone must be on the same network as your computer.
 | --- | --- |
 | `emilys` | `emilyspass` |
 
-This is the public [DummyJSON](https://dummyjson.com/docs/auth) demo account. Tapping the demo card
-on the Login screen fills it in and signs in. The app never signs in automatically. You can also
-register your own device-local account from **Create account**.
+This is the public [DummyJSON](https://dummyjson.com/docs/auth) demo account. Type it into the
+Login screen to sign in. The app never signs in automatically. You can also register your own
+device-local account from **Create account**.
 
 ## Scripts
 
